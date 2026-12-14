@@ -31,9 +31,9 @@ function mod(extension, id, nexusId, enabled, version = '1.4') {
   extension.state.persistent.profiles.profile.modState[id] = { enabled };
 }
 
-test('all four items register native checks and a game-scoped health page', () => {
+test('all six items register native checks and a game-scoped health page', () => {
   const extension = loadExtension();
-  assert.deepEqual(extension.checks.map((check) => check.name), ['Mod Framework', 'Save Editor', 'F2 Console', 'No Logos']);
+  assert.deepEqual(extension.checks.map((check) => check.name), ['Mod Framework', 'Save Editor', 'F2 Console', 'No Logos', 'Advanced Configurator', 'DXVK']);
   for (const check of extension.checks) {
     assert.equal(check.gameId, GAME);
     assert.ok(check.triggers.includes('manual'));
@@ -159,7 +159,7 @@ test('health page renders all items, opens a selected author page, and refreshes
   let view;
   try {
     await renderer.act(async () => { view = renderer.create(React.createElement(Page, { active: true })); });
-    assert.equal(view.root.findAllByType('article').length, 4);
+    assert.equal(view.root.findAllByType('article').length, 6);
     assert.match(view.root.findAllByProps({ role: 'status' })[0].children.join(''), /missing/);
     const editorAction = view.root.findByProps({ 'aria-label': 'Open Save Editor page' });
     await renderer.act(async () => { await editorAction.props.onClick(); });
@@ -184,7 +184,7 @@ test('four persisted records for one cached module register only one page and on
   assert.equal(extension.pages.length, 1);
   assert.equal(extension.games.length, 1);
   assert.equal(extension.installers.length, 1);
-  assert.equal(extension.checks.length, 4);
+  assert.equal(extension.checks.length, 6);
   assert.equal(extension.api.events.listenerCount('mod-enabled'), 1);
   let refreshed = 0;
   extension.api.events.on('amalur-health-refresh', () => { refreshed += 1; });
@@ -237,4 +237,28 @@ test('a slow scan from the previous page visit cannot overwrite the new result',
   } finally {
     if (view) renderer.act(() => view.unmount());
   }
+});
+
+test('DXVK is detected only when d3d11.dll is a DXVK build, and its button opens the releases page', async (t) => {
+  const { root, extension } = await setup(t);
+  const dxvk = extension.checks.find((check) => check.name === 'DXVK');
+  assert.equal((await dxvk.check(extension.api)).status, 'warning');
+  await fs.writeFile(path.join(root, 'd3d11.dll'), 'ReShade or another proxy');
+  await fs.writeFile(path.join(root, 'dxgi.dll'), 'proxy');
+  assert.equal((await dxvk.check(extension.api)).status, 'warning');
+  await fs.writeFile(path.join(root, 'd3d11.dll'), 'binary DXVK d3d11 build');
+  const result = await dxvk.check(extension.api);
+  assert.equal(result.status, 'passed');
+  assert.equal(result.severity, 'info');
+  await dxvk.download(extension.api);
+  assert.equal(extension.opened.at(-1), 'https://github.com/doitsujin/dxvk/releases/latest');
+});
+
+test('Advanced Configurator (mod 111) is recommended and reflects managed mod state', async (t) => {
+  const { extension } = await setup(t);
+  const configurator = extension.checks.find((check) => check.name === 'Advanced Configurator');
+  assert.equal(configurator.modId, 111);
+  assert.equal((await configurator.check(extension.api)).status, 'warning');
+  mod(extension, 'configurator', '111', true, '1.1');
+  assert.equal((await configurator.check(extension.api)).status, 'passed');
 });

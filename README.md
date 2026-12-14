@@ -44,6 +44,8 @@ Open **Amalur Essentials** in the sidebar to check Mod Framework and download op
 - **Save Editor:** installs the remaster 3.x version into `<game>/tools/KoAR.SaveEditor/` and links it in **Dashboard → Tools**. Use **Install downloaded copy** if its archive is already in Vortex. Updates keep the previous folder as a backup.
 - **F2 Console:** an optional in-game console that also needs Mod Framework.
 - **No Logos:** an optional mod to skip the startup logos.
+- **Advanced Configurator:** an optional in-game menu (F1) for draw distance, frame rate limit, shadows and a free camera. It ships its own `dinput8.dll`, so install Mod Framework first and let it win the conflict.
+- **DXVK:** an optional Vulkan renderer. It is not a Vortex mod: download it from the official releases page, copy `d3d11.dll` and `dxgi.dll` beside `koa.exe`, and delete them to uninstall. Essentials detects it and shows a usage guide.
 
 Mod downloads still need installation, enablement and deployment through Vortex.
 Save Editor is a standalone tool and doesn't need deployment.

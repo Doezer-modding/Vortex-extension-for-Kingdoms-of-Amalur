@@ -245,3 +245,12 @@ test('sidecars do not turn alternative payloads or malformed JSON into accepted 
   await assert.rejects(planInstall(['A/data/patch_0.pak', 'B/data/patch_0.pak', 'PACKAGE-STATUS.txt'], textFor), /multiple mod roots/);
   await assert.rejects(planInstall(['mod.json', 'PACKAGE-STATUS.txt'], async () => '{"patches":[],}'), /Invalid framework JSON/);
 });
+
+test('Advanced Configurator (Nexus 111) deploys its loader and INI beside koa.exe, with or without a wrapper', async () => {
+  for (const wrapper of ['', 'Advanced Configurator 1.1/']) {
+    const files = ['dinput8.dll', 'ReReckoning-Advanced-Configurator.ini', 'README.txt'].map((name) => wrapper + name);
+    const { instructions } = await planInstall(files, textFor);
+    assert.deepEqual(instructions.map((entry) => entry.destination).sort(),
+      ['ReReckoning-Advanced-Configurator.ini', 'dinput8.dll']);
+  }
+});

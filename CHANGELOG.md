@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — Advanced Configurator and DXVK in Essentials
+
+- Add **Advanced Configurator** (Nexus mod 111) as an optional download in Amalur Essentials, with a short usage guide (F1 menu, free camera, dinput8.dll conflict with Mod Framework).
+- Add **DXVK** as an optional manual tool: Essentials detects a DXVK `d3d11.dll`/`dxgi.dll` beside `koa.exe`, opens the official releases page, and explains how to install, verify and remove it.
+- Add a "How to use" section to those two cards, and regression tests for the new checks and the Advanced Configurator archive layout.
+
 ## 1.0.4 — Adjacent documentation
 
 - Ignore common document and image files beside mod payloads regardless of filename, including PACKAGE-STATUS.txt, release notes, PDFs and cover images.
