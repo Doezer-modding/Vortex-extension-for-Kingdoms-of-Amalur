@@ -92,6 +92,6 @@ test('Essentials download button queues one request, reports completion, and ret
     assert.equal(action.props.disabled, false);
     assert.match(view.root.findAllByProps({ role: 'status' })[0].children.join(''), /Save Editor downloaded.*Extract/);
     assert.ok(view.root.findByProps({ 'aria-label': 'Open Save Editor page' }));
-    assert.equal(view.root.findAllByType('article').length, 4);
+    assert.equal(view.root.findAllByType('article').length, 6);
   } finally { if (view) renderer.act(() => view.unmount()); }
 });
