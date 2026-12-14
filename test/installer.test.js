@@ -254,3 +254,20 @@ test('Advanced Configurator (Nexus 111) deploys its loader and INI beside koa.ex
       ['ReReckoning-Advanced-Configurator.ini', 'dinput8.dll']);
   }
 });
+
+test('NativeCore (Nexus 102) installs: nested DLLs are allowed beside a top-level mods/ manifest', async () => {
+  const lua = ['entry_player.lua', 'native_core.lua', 'nc46.lua', 'nc_util.lua'].map((name) => `mods/NativeCore/${name}`);
+  const dlls = ['native_core.dll', 'native_overlay.dll', 'nc_paks.dll'].map((name) => `mods/NativeCore/${name}`);
+  const files = ['API-NativeCore.md', 'CHANGELOG.md', 'mods/native_core.json', 'mods/NativeCore/README.md',
+    'mods/NativeCore/LICENSE-imgui.txt', ...lua, ...dlls];
+  const { instructions } = await planInstall(files, async () => JSON.stringify({ scripts: [] }));
+  const destinations = instructions.map((entry) => entry.destination.replace(/\\/g, '/'));
+  assert.ok(destinations.includes('mods/native_core.json'));
+  for (const file of [...lua, ...dlls]) assert.ok(destinations.includes(file), file);
+  assert.ok(!destinations.includes('API-NativeCore.md'));
+});
+
+test('nested DLLs and manifests are still rejected without a top-level manifest, and nested manifests always', async () => {
+  await assert.rejects(planInstall(['mods/Orphan/loader.dll', 'mods/readme.lua'], textFor), /does not scan nested/);
+  await assert.rejects(planInstall(['mods/top.json', 'mods/Sub/nested.json'], textFor), /does not scan nested|not a recognized/);
+});

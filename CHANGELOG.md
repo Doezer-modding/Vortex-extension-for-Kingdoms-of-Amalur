@@ -4,6 +4,7 @@
 
 - Add **Advanced Configurator** (Nexus mod 111) as an optional download in Amalur Essentials, with a short usage guide (F1 menu, free camera, dinput8.dll conflict with Mod Framework).
 - Add **DXVK** as an optional manual tool: Essentials detects a DXVK `d3d11.dll`/`dxgi.dll` beside `koa.exe`, opens the official releases page, and explains how to install, verify and remove it.
+- Install NativeCore (Nexus mod 102) and similar bundles: DLLs in `mods/<Name>/` are accepted when a manifest sits directly in `mods/`. Nested manifests, and nested DLLs without such a manifest, are still rejected.
 - Add a "How to use" section to those two cards, and regression tests for the new checks and the Advanced Configurator archive layout.
 
 ## 1.0.4 — Adjacent documentation
