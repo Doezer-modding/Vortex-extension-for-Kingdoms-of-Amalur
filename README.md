@@ -45,7 +45,7 @@ Open **Amalur Essentials** in the sidebar to check Mod Framework and download op
 - **F2 Console:** an optional in-game console that also needs Mod Framework.
 - **No Logos:** an optional mod to skip the startup logos.
 - **Advanced Configurator:** an optional in-game menu (F1) for draw distance, frame rate limit, shadows and a free camera. It ships its own `dinput8.dll`, so install Mod Framework first and let it win the conflict.
-- **DXVK:** an optional Vulkan renderer. It is not a Vortex mod: download it from the official releases page, copy `d3d11.dll` and `dxgi.dll` beside `koa.exe`, and delete them to uninstall. Essentials detects it and shows a usage guide.
+- **DXVK:** an optional Vulkan renderer. It is not a Vortex mod: download it from the official releases page, copy `d3d11.dll` and `dxgi.dll` beside `koa.exe`, and delete them to uninstall. It replaces `dxgi.dll`, so a ReShade installed in DirectX mode is overwritten: back up your `dxgi.dll` and reinstall ReShade in Vulkan mode to keep both. It mainly helps with stutter on some GPUs (AMD, older cards) and is not needed if the game runs well. Essentials detects it and shows a usage guide.
 
 Mod downloads still need installation, enablement and deployment through Vortex.
 Save Editor is a standalone tool and doesn't need deployment.
