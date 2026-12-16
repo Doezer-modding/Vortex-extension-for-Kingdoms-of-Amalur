@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Prototype **Assistant** page: ask an AI model about crashes and mod conflicts with your own API key (Anthropic or OpenAI-compatible). It sends the mod list and, for some analyses, the end of `vortex.log` and of the newest logs in the game folder, only when you click, and shows the request first.
+
 ## 1.1.0 — Advanced Configurator and DXVK in Essentials
 
 - Add **Advanced Configurator** (Nexus mod 111) as an optional download in Amalur Essentials, with a short usage guide (F1 menu, free camera, dinput8.dll conflict with Mod Framework).

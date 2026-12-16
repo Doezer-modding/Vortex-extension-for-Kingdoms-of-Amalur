@@ -181,7 +181,7 @@ test('health page renders all items, opens a selected author page, and refreshes
 test('four persisted records for one cached module register only one page and one set of handlers', async () => {
   const extension = loadExtension();
   for (let i = 0; i < 3; i += 1) assert.equal(extension.initializeAgain(), true);
-  assert.equal(extension.pages.length, 1);
+  assert.equal(extension.pages.length, 2); // Essentials and Assistant
   assert.equal(extension.games.length, 1);
   assert.equal(extension.installers.length, 1);
   assert.equal(extension.checks.length, 6);
