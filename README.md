@@ -51,6 +51,12 @@ Mod downloads still need installation, enablement and deployment through Vortex.
 Save Editor is a standalone tool and doesn't need deployment.
 Nexus may require browser authorization for downloads on free accounts.
 
+## Assistant (prototype)
+
+Open **Assistant** in the sidebar to ask an AI model about crashes and mod conflicts with your own API key
+(Anthropic or OpenAI-compatible). It sends your mod list and, for some analyses, the end of `vortex.log` and
+of the newest logs in the game folder, only when you click, and shows the request first.
+
 ## Troubleshooting
 
 Use **Refresh status** in Essentials after making changes outside Vortex.
