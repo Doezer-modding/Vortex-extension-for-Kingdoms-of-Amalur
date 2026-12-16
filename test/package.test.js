@@ -18,7 +18,7 @@ test('distribution ZIP is repeatable, self-contained, and loadable by the host',
   execFileSync(process.execPath, ['scripts/build.js'], { cwd: root });
   assert.deepEqual(await fs.readFile(archivePath), first);
   const entries = unzipSync(first);
-  assert.deepEqual(Object.keys(entries).sort(), ['CHANGELOG.md', 'LICENSE', 'README.md', 'gameart.png', 'index.js', 'info.json', 'lib/discovery.js', 'lib/installer.js', 'lib/integration.js', 'lib/health.js', 'lib/healthPage.js', 'lib/saveEditor.js'].sort());
+  assert.deepEqual(Object.keys(entries).sort(), ['CHANGELOG.md', 'LICENSE', 'README.md', 'gameart.png', 'index.js', 'info.json', 'lib/assistant.js', 'lib/assistantDeps.js', 'lib/assistantPage.js', 'lib/markdown.js', 'lib/discovery.js', 'lib/installer.js', 'lib/integration.js', 'lib/health.js', 'lib/healthPage.js', 'lib/saveEditor.js'].sort());
   const packagedInfo = JSON.parse(Buffer.from(entries['info.json']).toString('utf8'));
   for (const field of ['name', 'author', 'version', 'description']) assert.ok(typeof packagedInfo[field] === 'string' && packagedInfo[field].trim());
   assert.match(packagedInfo.version, /^\d+\.\d+\.\d+$/);

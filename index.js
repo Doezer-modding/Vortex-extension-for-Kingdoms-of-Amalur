@@ -20,6 +20,14 @@ function main(context) {
   context.requireVersion('>=1.9.0');
   const checks = createHealthChecks(fs, util, createSaveEditorActions(context.api, selectors, actions, util));
   for (const check of checks) context.optional.registerHealthCheck(check);
+  // Assistant (prototype): reads the mod list and the logs only when asked to
+  let assistantDeps; // created on first use: it asks Vortex for its folders
+  context.registerMainPage('chat', 'Assistant', (props) => require('./lib/assistantPage')(props), {
+    id: 'amalur-assistant',
+    group: 'per-game',
+    visible: () => context.api.store !== undefined && selectors.activeGameId(context.api.store.getState()) === GAME_ID,
+    props: () => ({ deps: assistantDeps ??= require('./lib/assistantDeps').create(context.api, GAME_ID, '.', { log, selectors, util }) }),
+  });
   context.registerMainPage('health-check', 'Amalur Essentials', createHealthPage(checks, context.api, MainPage), {
     id: 'amalur-health-checks',
     group: 'per-game',
