@@ -284,3 +284,32 @@ force an otherwise unsupported installation to succeed. Source archives are neve
 modified. Regression tests cover PACKAGE-STATUS.txt, arbitrary documents/images,
 wrapper placement, optional addons, runtime companions, preserved payload assets,
 unsafe sidecars, invalid JSON and alternative roots.
+
+## Load order (unreleased)
+
+`re_mod/dllmain.cpp` calls `LoadMod` for each entry of
+`std::filesystem::directory_iterator(".\\mods\\")`, without sorting. On NTFS that is
+case-insensitive file name order; listing a real `mods/` folder with 37 files confirmed
+it. There is no order file. Consequences:
+
+- Scripts are appended per trigger in that order, so a later script runs last. Among the
+  mods inspected, 33 scripts share the `ConsumableManager` trigger.
+- Patches search for a byte signature when read. Once a patch has changed those bytes, a
+  later patch with the same signature normally fails, and the rest of its file is skipped.
+- Only names containing `.json` or `.dll`, directly in `mods/`, are read.
+
+PAK, video and preset replacements target identical paths, so Vortex's conflict rules
+already decide them. No order between differently named PAKs has been established.
+
+The order is applied with `registerMerge`: `baseFiles` makes Vortex copy each manifest to
+a numbered name in its merged folder. Vortex 2.8.1 and 2.12.0 list merged sources as
+`mods/x.json` but look them up as `<mod folder>/mods/x.json` when deploying, so the
+originals are still deployed. An empty manifest at the original path replaces them;
+without it, every script would load twice. The merge always answers for this game because
+Vortex only clears its merged folder when a merge applies. DLLs are not renamed: other
+code may look them up by module name.
+
+- https://github.com/DevCortez/KoaModFramework/blob/66bd89343fa516d5dfec0f7bed3961edc15ab33f/re_mod/dllmain.cpp
+- https://github.com/Nexus-Mods/Vortex/blob/v2.12.0/src/renderer/src/extensions/mod_management/modMerging.ts
+- https://github.com/Nexus-Mods/Vortex/blob/v2.12.0/src/renderer/src/extensions/mod_management/modActivation.ts
+- https://github.com/Nexus-Mods/Vortex/blob/v2.12.0/src/renderer/src/extensions/file_based_loadorder/handlers.ts

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a **Load Order** page for Mod Framework mods. Drag mods to set the order they load in, then deploy. Until you change the order, deployment is the same as before.
+
 ## 1.2.0
 
 - Prototype **Assistant** page: ask an AI model about crashes and mod conflicts with your own API key (Anthropic or OpenAI-compatible). It sends the mod list and, for some analyses, the end of `vortex.log` and of the newest logs in the game folder, only when you click, and shows the request first.

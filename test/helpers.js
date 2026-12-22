@@ -20,6 +20,8 @@ function loadExtension(root = path.resolve(__dirname, '..'), helper) {
     fs: {
       statAsync: fs.stat,
       readFileAsync: fs.readFile,
+      readdirAsync: fs.readdir,
+      writeFileAsync: fs.writeFile,
       ensureDirWritableAsync: async (directory) => {
         await fs.mkdir(directory, { recursive: true });
         await fs.access(directory, 2);
@@ -52,6 +54,8 @@ function loadExtension(root = path.resolve(__dirname, '..'), helper) {
     registerMainPage: (icon, title, component, options) => { registration.page = { icon, title, component, options }; registration.pages.push(registration.page); },
     once: (callback) => { registration.startup = callback; callback(); },
     registerGame: (game) => { registration.game = game; registration.games.push(game); },
+    registerLoadOrder: (info) => { registration.loadOrder = info; },
+    registerMerge: (test, merge, modType) => { registration.merge = { test, merge, modType }; },
     registerInstaller: (id, priority, test, install) => {
       registration.installer = { id, priority, test, install };
       registration.installers.push(registration.installer);

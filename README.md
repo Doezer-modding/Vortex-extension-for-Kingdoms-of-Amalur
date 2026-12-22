@@ -37,6 +37,21 @@ Files inside game-data and shader folders, and loader companion resources, are p
 Invalid framework JSON needs to be corrected by the mod author.
 Saves, trainers and unrelated executable installers need manual installation.
 
+## Load order
+
+Mod Framework loads the manifests in the game's `mods/` folder in file name order.
+Open **Load Order** in the sidebar and drag framework mods to change that order, then deploy.
+
+- Mods lower in the list load later. When two Lua scripts change the same thing, the lower one normally wins.
+- When two JSON patches target the same game code, the upper one normally wins: the second no longer finds the code it looks for.
+- PAK, video and ReShade mods are not listed. Choose their winner with Vortex's conflict rules.
+- Mods copied into `mods/` by hand are not listed either, and normally load after the numbered ones.
+
+Until you change the order, files are deployed under their own names. After that, Vortex deploys numbered copies
+(`001-name.json`) and leaves an empty manifest under each original name. To change a mod's settings in its JSON,
+edit it in the mod's staging folder (right-click the mod, **Open in File Manager**) and deploy again.
+Native DLLs keep their names, so numbered manifests load before them.
+
 ## Amalur Essentials
 
 Open **Amalur Essentials** in the sidebar to check Mod Framework and download optional additions:
