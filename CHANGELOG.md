@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 — Load Order
 
 - Add a **Load Order** page for Mod Framework mods. Drag mods to set the order they load in, then deploy. Until you change the order, deployment is the same as before.
 

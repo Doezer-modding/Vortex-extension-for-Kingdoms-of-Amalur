@@ -285,7 +285,7 @@ modified. Regression tests cover PACKAGE-STATUS.txt, arbitrary documents/images,
 wrapper placement, optional addons, runtime companions, preserved payload assets,
 unsafe sidecars, invalid JSON and alternative roots.
 
-## Load order (unreleased)
+## Load order (1.3.0)
 
 `re_mod/dllmain.cpp` calls `LoadMod` for each entry of
 `std::filesystem::directory_iterator(".\\mods\\")`, without sorting. On NTFS that is
