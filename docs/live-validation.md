@@ -63,3 +63,9 @@ file list and the author's instructions before extending the routing rules.
     verify the previous installed tool is preserved and no success is reported.
 16. Change mod profiles or purge mods. Confirm the standalone Save Editor remains
     installed and linked. Confirm the game launcher is still the primary tool.
+17. Open **Load Order** with at least two framework mods. Confirm the default order
+    matches the framework console's "Reading mod" lines and that deploying adds no
+    numbered files. Drag one mod, deploy, and confirm the numbered manifests, the
+    new order in the console, and that each script is loaded only once. Confirm
+    there is no "redundant mods" notice. Purge, redeploy, and confirm the order is
+    kept. Restore the default order, deploy, and confirm the original files return.

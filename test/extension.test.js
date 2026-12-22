@@ -28,6 +28,8 @@ test('entry point registers remaster discovery, root deployment, and installer',
   assert.equal(epic.addInfo, 'b8aa8afb7da84da3a978425ec4b8e5cd');
   assert.equal(await extension.game.requiresLauncher('/installed/game', 'gog'), undefined);
   assert.equal(extension.installer.priority, 25);
+  assert.equal(extension.loadOrder.gameId, GAME_ID);
+  assert.equal(typeof extension.asyncHandlers['will-deploy'], 'function', 'The load order is applied before each deployment');
 });
 
 test('installer claims only this game and leaves scripted FOMODs to Vortex', async () => {

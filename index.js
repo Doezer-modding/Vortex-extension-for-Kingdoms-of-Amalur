@@ -8,6 +8,7 @@ const { withFrameworkRequirement, saveEditorTool, duplicateExtensionRecords } = 
 const { createHealthChecks } = require('./lib/health');
 const { createHealthPage } = require('./lib/healthPage');
 const { createSaveEditorActions } = require('./lib/saveEditor');
+const { registerLoadOrder } = require('./lib/loadOrder');
 const info = require('./info.json');
 
 const GAME_ID = 'kingdomsofamalurrereckoning';
@@ -34,7 +35,9 @@ function main(context) {
     priority: 61,
     visible: () => context.api.store !== undefined && selectors.activeGameId(context.api.store.getState()) === GAME_ID,
   });
+  const loadOrder = registerLoadOrder(context, GAME_ID, { fs, util, selectors, actions });
   context.once(() => {
+    context.api.onAsync('will-deploy', loadOrder.prepare);
     // Drag-and-drop installs get random saved-state keys even when info.id and
     // the destination folder are stable. Forget only redundant records; the
     // removeExtension action would also schedule deletion of our shared folder.
